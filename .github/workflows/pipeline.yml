@@ -1,0 +1,22 @@
+name: Pipeline
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  deployment:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref_name == 'deployment'
+    steps:
+      - run: echo "Job ${{ github.job }}"
