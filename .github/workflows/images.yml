@@ -1,0 +1,27 @@
+name: Hello Images
+
+on: [push, workflow_dispatch]
+
+jobs:
+  hi_alpine:
+    runs-on: ubuntu-latest
+    container: alpine
+    steps:
+      - run: |
+          echo "Hallo aus alpine"
+          cat /etc/os-release
+
+  hi_busybox:
+    runs-on: ubuntu-latest
+    container: busybox
+    steps:
+      - run: |
+          echo "Hallo aus busybox"
+          busybox | head -n 1
+
+  hi_default:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Hallo direkt vom Runner ubuntu-latest"
+          cat /etc/os-release
