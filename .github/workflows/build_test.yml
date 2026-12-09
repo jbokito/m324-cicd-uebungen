@@ -1,0 +1,30 @@
+name: Unit Test
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Tests ausführen
+        run: mvn -B test --file backend/pom.xml
+
+      - name: Testergebnisse und JaCoCo-Report hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            backend/target/site/jacoco
+            backend/target/surefire-reports
+          retention-days: 7
