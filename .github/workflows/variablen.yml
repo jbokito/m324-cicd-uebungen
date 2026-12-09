@@ -1,0 +1,14 @@
+name: Variablen ausgeben
+
+on: [push, workflow_dispatch]
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Infos ausgeben
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch:     ${{ github.ref_name }}"
+          echo "Workflow:   ${{ github.workflow }}"
+          echo "Job:        ${{ github.job }}"
